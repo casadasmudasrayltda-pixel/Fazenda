@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>VISÃO GERAL MAQUINAS - FAZENDA SOL NASCENTE</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f0f0; margin: 0; padding: 0; }
+    header { background: #2d572c; color: #fff; padding: 20px; text-align: center; font-size: 20px; font-weight: bold; }
+    .container { padding: 20px; }
+    .status { display: flex; justify-content: space-around; margin: 20px 0; }
+    .status div { background: #fff; padding: 15px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .mapa { width: 100%; height: 300px; background: linear-gradient(#6dbf6d, #4c944c); margin: 20px 0; position: relative; overflow: hidden; }
+    .trator { width: 40px; height: 40px; background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAACXBIWXMAAAsTAAALEwEAmpwYAAABFElEQVR4nO3XwU3DMBQA0UdkGFUTkUgVJCZUgkgScQCSNwZUggoUgkgXc4W2vsPjIhzyA/PF3ufZkUgAAAAAAAAAAANgzqtAAy7TfFBBqYOq8H0x7lwvC3Hd1AK3gHbc0bDKq4oFLhVgvPRFcPlGRn3uVnl7rdd0YeQGjcpc6HX8qQZBVVHplfbFA3PgYmoee46ZGu+txVSTX6tO5z4DFPvZjGOVJfx4QvN+ZfcIti3gEvi+AV+bDBcFFmCEHmMQiM4RuIczQ7+uMYZ4F6Bbkb7f4CcOBFAtSvA5W8Hs5VtQAAAAASUVORK5CYII=') no-repeat center/cover; position: absolute; bottom: 0; left: 0; animation: mover 20s linear infinite alternate; }
+    @keyframes mover { from { left: 0; } to { left: calc(100% - 40px); } }
+    .wifi { text-align: center; margin: 20px; }
+    .wifi .bar { width: 20px; height: 5px; margin: 3px auto; background: #ccc; }
+    .wifi .active { background: #2d572c; }
+    .buttons { display: flex; justify-content: space-around; margin: 20px 0; }
+    button { padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .btn1 { background: #4caf50; color: #fff; }
+    .btn2 { background: #f44336; color: #fff; }
+    .thumbs { display: flex; justify-content: space-around; margin: 20px 0; }
+    .thumbs img { width: 150px; border-radius: 10px; }
+    footer { text-align: center; padding: 15px; background: #ddd; }
+  </style>
+</head>
+<body>
+  <header>
+    VISÃO GERAL MAQUINAS <br>
+    FAZENDA SOL NASCENTE <br>
+    ADMINISTRATIVA DANIEL ALVES ALMEIDA ID 829991 CHAVE 7000+***
+  </header>
+  <div class="container">
+    <div class="status">
+      <div>🌡️ Temp. Motor: 60°C</div>
+      <div>⛽ Combustível: 140 L Biodiesel</div>
+      <div>⚙️ Pneu: 3x 70 psi / 1x 50 psi</div>
+      <div>⏱️ Colheita: 4h restantes</div>
+    </div>
+    <div class="mapa">
+      <div class="trator"></div>
+    </div>
+    <div class="wifi">
+      <div>Rede: Starlink 📡</div>
+      <div class="bar active"></div>
+      <div class="bar active"></div>
+      <div class="bar active"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+    <div class="buttons">
+      <button class="btn1" onclick="coletar()">1 - Quantidade de Coleta</button>
+      <button class="btn2" onclick="parar()">2 - Parar Máquina</button>
+    </div>
+    <div id="output"></div>
+    <div class="thumbs">
+      <div><img src="data:image/jpeg;base64,REPLACED_IMG1" alt="Máquina em operação"></div>
+      <div><img src="data:image/jpeg;base64,REPLACED_IMG2" alt="Máquina em operação"></div>
+    </div>
+  </div>
+  <footer>© Fazenda Sol Nascente - Dashboard Interativo</footer>
+
+<script>
+function coletar() {
+  document.getElementById("output").innerHTML = "⏳ Coletando dados...";
+  setTimeout(() => {
+    document.getElementById("output").innerHTML = "<h3>📊 800 sacas colhidas</h3>";
+  }, 5000);
+}
+
+function parar() {
+  document.getElementById("output").innerHTML = "<button onclick='desligar()'>Desligar Máquina</button> <button onclick='resfriar()'>Resfriar Máquina</button>";
+}
+
+function desligar() {
+  document.getElementById("output").innerHTML = "🛑 Máquina desligada.";
+}
+
+function resfriar() {
+  document.getElementById("output").innerHTML = "❄️ Resfriando máquina...";
+}
+</script>
+</body>
+</html>
